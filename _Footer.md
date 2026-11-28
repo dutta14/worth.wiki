@@ -1,0 +1,1 @@
+[Open the app](https://anindya.dev/worth) · [Source](https://github.com/dutta14/worth) · [Report an issue](https://github.com/dutta14/worth/issues) · MIT license · Pages last verified against the code in November 2026
