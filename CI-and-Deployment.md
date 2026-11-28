@@ -4,7 +4,7 @@ All of it is in `.github/workflows/ci.yml`. It runs on every push and pull reque
 
 ## Jobs
 
-**build** (Node 20)
+**build** (Node 22)
 1. `npm ci`
 2. `npm audit --audit-level=high`
 3. `prettier --check 'src/**/*.{ts,tsx,css}'`
@@ -14,7 +14,7 @@ All of it is in `.github/workflows/ci.yml`. It runs on every push and pull reque
 7. `npm run build`
 8. On push to `main`: configure and upload the Pages artifact
 
-**e2e** (Node 20)
+**e2e** (Node 22)
 1. `npm ci`
 2. `npx playwright install --with-deps chromium`
 3. `npm run build`

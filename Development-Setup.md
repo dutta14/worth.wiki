@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-- **Node.js 20** (CI uses 20) and npm
+- **Node.js 22** (CI uses 22) and npm
 - A Chromium-based browser (Chrome or Edge) for the File System Access API
 
 ## Run it
