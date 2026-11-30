@@ -7,28 +7,46 @@ Inside the bundle, code is split into five layers. Screens never touch files. Th
 ## System design
 
 ```mermaid
-flowchart LR
+flowchart TB
   user([You in Chrome or Edge])
   subgraph host["Static hosting"]
     pages["GitHub Pages<br/>anindya.dev/worth<br/>static Vite bundle, no backend"]
   end
   subgraph browser["Your browser tab"]
     direction TB
-    subgraph app["React app, HashRouter"]
-      direction TB
-      shell["AppShell<br/>Sidebar, global search Cmd+K,<br/>undo toast, skip link"]
+    subgraph ui["5. UI (React, HashRouter)"]
+      direction LR
+      shell["AppShell<br/>Sidebar, search Cmd+K,<br/>undo toast, banners"]
       pagesUI["Pages<br/>Home, Planning, Wealth,<br/>Cashflow, Taxes, Drive, Settings"]
-      api["Domain API<br/>useApi(), useModuleSnapshot()"]
-      shell --> pagesUI --> api
+      shell --- pagesUI
     end
-    store["Storage layer<br/>repositories, safety middleware,<br/>browser folder adapter"]
-    mem["Memory adapter<br/>demo mode and e2e tests"]
+    subgraph apil["4. Domain API (src/api)"]
+      api["useApi(), useModuleSnapshot()<br/>Result, errors, change events"]
+    end
+    subgraph dom["3. Domain (src/domain)"]
+      rules["Rules, validation,<br/>calculations, use cases"]
+    end
+    subgraph ports["2. Ports (src/domain/ports)"]
+      stores["AccountsStore, BalancesStore, ...<br/>ChangeFeed, HealthStore, BackupStore"]
+    end
+    subgraph data["1. Data (src/data)"]
+      direction LR
+      repos["Repositories and codecs<br/>paths, CSV and JSON"]
+      mw["Safety middleware<br/>backups, corrupt copies,<br/>outside-change checks"]
+      adapter["Storage port"]
+      browserAd["BrowserFolderAdapter<br/>debounced writes, navigator.locks,<br/>BroadcastChannel across tabs"]
+      memAd["MemoryAdapter<br/>demo mode and e2e tests"]
+      repos --> mw --> adapter
+      adapter --> browserAd
+      adapter -.-> memAd
+    end
+    compose["Composition root: src/app/compose.ts<br/>builds and wires every layer at startup"]
     ls[("localStorage<br/>preferences only")]
     idb[("IndexedDB<br/>remembered folder handle")]
-    api --> store
-    api -.-> mem
-    pagesUI --> ls
-    store --- idb
+    ui --> apil --> dom --> ports --> data
+    compose -.-> data
+    ui --> ls
+    browserAd --- idb
   end
   subgraph disk["Your computer"]
     folder[("Data folder<br/>JSON, CSV, tax PDFs<br/>worth.json, _backups/")]
@@ -36,8 +54,8 @@ flowchart LR
   gh["GitHub public API<br/>feature-flags.json<br/>anonymous GET"]
   user --> browser
   pages -- "serves the bundle" --> browser
-  store == "File System Access API" ==> folder
-  app -. "flag lookup only, no user data" .-> gh
+  browserAd == "File System Access API" ==> folder
+  ui -. "flag lookup only, no user data" .-> gh
 ```
 
 The only outside calls are the page load, the Inter web font and the flag lookup. See [Privacy and Data](Privacy-and-Data).
