@@ -4,7 +4,7 @@ The images in the README and on these wiki pages are generated, not hand-taken. 
 
 ## Why generate them
 
-The previous screenshots went stale when the app moved from an encrypted-localStorage model to plain files in a chosen folder, and the old script kept seeding data the app no longer read. The current script seeds the same `MemoryFileStore` the e2e tests use, so it follows the real data model.
+The previous screenshots went stale when the app moved from an encrypted-localStorage model to plain files in a chosen folder, and the old script kept seeding data the app no longer read. The current script seeds the same in-memory vault the e2e tests use, so it follows the real data model.
 
 ## How it works
 

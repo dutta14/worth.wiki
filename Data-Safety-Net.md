@@ -44,6 +44,14 @@ Whenever you return to the tab, worth compares what is on disk with what it last
 
 Writes go through the browser's Web Locks API and a `filestore-sync` BroadcastChannel so two tabs on the same folder do not interleave writes, and each tab learns about the other's saves.
 
+## How it is built
+
+The safety net is middleware around the folder storage adapter (`src/data/middleware/safety/`). Screens never talk to it directly. They read its state through `api.health` (save failures, corrupt files, files changed outside the app) and use `api.backups` to list and restore copies. A restore, and a change someone else made to a file, reach every screen through the change feed with the cause `restore` or `external`, so what you see refreshes without a reload. A write based on an out-of-date revision is refused with `Stale` and changes nothing. See [Architecture](Architecture#storage-and-the-safety-net).
+
+## A newer folder than the app
+
+Folders carry a `worth.json` manifest with a format version. If a folder is newer than the app, worth opens it read-only and shows a notice, so an older copy of the app cannot damage data it does not understand. Fields the app does not recognize are kept when it saves. See [Data Folder Layout](Data-Folder-Layout#the-manifest-worthjson).
+
 ## Limits
 
 - A brand-new file that shows up in the folder while the app is open is not noticed until reload.

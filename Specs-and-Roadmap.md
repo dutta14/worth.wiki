@@ -9,6 +9,8 @@ Each of these was built in small PR-sized slices behind a temporary feature flag
 | Spec | Summary | Wiki page |
 | --- | --- | --- |
 | `data-safety-net.md` | Flush pending writes, visible save failures, corrupt-file protection, external-change detection, `_backups/` | [Data Safety Net](Data-Safety-Net) |
+| `data-api-layers.md`, `data-api-layers-technical-design.md`, `data-api-layers-milestones.md` | Five-layer architecture: UI, Domain API, Domain, ports, storage. Change feed, safety middleware as storage middleware, `worth.json` manifest, enforced by lint and architecture tests | [Architecture](Architecture) |
+| `data-format.md` | Reference for every file the app writes, the manifest, and compatibility rules | [Data Folder Layout](Data-Folder-Layout) |
 | `monthly-check-in.md` | Guided monthly balance update, missing and stale data detection, Partial month handling | [Getting Started](Getting-Started#your-monthly-routine) |
 | `import-wizard.md` | Column mapping, category rules, duplicate guard, month splitting | [Importing Bank CSVs](Importing-Bank-CSVs) |
 | `category-budget-targets.md` | Monthly targets per category group, budget vs actual | [Cashflow](Cashflow#monthly-targets) |

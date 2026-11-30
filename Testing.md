@@ -8,10 +8,11 @@ worth has two layers of tests: Vitest for units and components, and Playwright f
 - **Location:** next to the code, as `Foo.test.tsx`. There are about 250 test files under `src/`.
 - **Style:** Testing Library queries by role, label and text, not class names or internals. Test names are sentences describing behaviour.
 - **Coverage:** `npm run test:coverage` uses v8 and enforces a **90% statement threshold**. `e2e/`, `src/test/` and config files are excluded.
-- **Storage in tests:** use `MemoryFileStore` (`src/utils/memoryFileStore.ts`) rather than mocking the File System Access API.
+- **Storage in tests:** use the in-memory adapter (`src/data/storage/adapters/memory.ts`, exported as `MemoryAdapter`, with `MemoryFileStore` as a legacy alias) rather than mocking the File System Access API. `src/test/fakeDirectoryHandle.ts` fakes a folder handle when a test needs the browser adapter itself.
+- **Architecture tests:** `src/enforcement/` fails the build on a layer violation, a vault path spelled outside `src/data/format/paths.ts`, or a data-change window event. `src/api/conformance` runs one scenario set against both storage adapters, and `src/test/golden` checks that reading and writing a folder changes no byte. See [Architecture](Architecture#enforcement).
 
 ```bash
-npx vitest run src/utils/fileStore.test.ts   # one file
+npx vitest run src/data/storage/adapters/capabilities.test.ts   # one file
 npx vitest run -t "partial month"            # by name
 ```
 
@@ -32,7 +33,7 @@ npm run test:e2e:ui
 
 e2e tests never touch a real folder. The shared fixtures in `e2e/fixtures/` (`seed-filestore.ts`, `fake-fsa.ts`, `filestore-helpers.ts`, `base.ts`) put the app into e2e mode:
 
-- `localStorage._e2eMode = '1'` switches the app to a `MemoryFileStore`.
+- `localStorage._e2eMode = '1'` switches the app to an in-memory vault (`src/app/e2eVault.ts`).
 - `window.__e2eSeedData = { 'accounts.json': '...', 'balances/2025.csv': '...' }` pre-loads files, injected with `page.addInitScript`.
 - A snapshot is persisted in `localStorage.__e2eSeedData` so reloads keep the data. Clear it in your init script when you want a clean start.
 

@@ -4,6 +4,7 @@ Everything worth stores is in the folder you chose. All files are plain JSON or 
 
 ```
 your-data-folder/
+├── worth.json                       # manifest: format and schema versions
 ├── profile.json                     # name, birthday, partner, photos
 ├── accounts.json                    # account definitions
 ├── balances/
@@ -31,6 +32,10 @@ your-data-folder/
 ```
 
 Files appear when you first use the feature that writes them, so a new folder starts nearly empty.
+
+## The manifest: `worth.json`
+
+`worth.json` records which format the folder is in and which schema version each kind of file is at, for example `{ "formatVersion": { "major": 1, "minor": 0 }, "modules": { "accounts": 1, ... } }`. The app creates it the first time it saves data to a real folder. A folder without one is simply the older format and works as before. If a folder was written by a newer version of worth than the one you are running, the app opens it read-only rather than risk damaging it. Do not edit or delete this file by hand. The full rules are in [`data-format.md`](https://github.com/dutta14/worth/blob/main/docs/specs/data-format.md). Which part of the app owns each file is in the [Architecture](Architecture#module-map) module map.
 
 ## Formats
 

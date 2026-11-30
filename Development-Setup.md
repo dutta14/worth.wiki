@@ -62,7 +62,7 @@ The pre-push hook is thorough and takes a few minutes. Fix what it reports rathe
 
 ## Working with demo data
 
-Press Cmd/Ctrl+D to toggle demo mode. It uses the in-memory `MemoryFileStore`, so you can click around without touching a real folder.
+Press Cmd/Ctrl+D to toggle demo mode. It uses the in-memory storage adapter, so you can click around without touching a real folder.
 
 ## Next
 
